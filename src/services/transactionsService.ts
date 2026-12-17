@@ -18,6 +18,46 @@ export const transactionsService = {
     return (data ?? []) as Transaction[];
   },
 
+  async getMonthlyExpenses(): Promise<number> {
+    const now = new Date();
+    const start = new Date(now.getFullYear(), now.getMonth(), 1);
+    const nextMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+
+    const { data, error } = await supabase
+      .from('transactions')
+      .select('amount')
+      .eq('type', 'expense')
+      .gte('transaction_date', start.toISOString())
+      .lt('transaction_date', nextMonth.toISOString());
+
+    if (error) throw new Error(error.message);
+
+    return (data ?? []).reduce(
+      (total, transaction) => total + Number(transaction.amount),
+      0,
+    );
+  },
+
+  async getMonthlyIncome(): Promise<number> {
+    const now = new Date();
+    const start = new Date(now.getFullYear(), now.getMonth(), 1);
+    const nextMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+
+    const { data, error } = await supabase
+      .from('transactions')
+      .select('amount')
+      .eq('type', 'income')
+      .gte('transaction_date', start.toISOString())
+      .lt('transaction_date', nextMonth.toISOString());
+
+    if (error) throw new Error(error.message);
+
+    return (data ?? []).reduce(
+      (total, transaction) => total + Number(transaction.amount),
+      0,
+    );
+  },
+
   async getCategories(): Promise<Category[]> {
     const { data, error } = await supabase
       .from('categories')

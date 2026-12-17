@@ -10,10 +10,11 @@ body {
 
 .content {
   display: flex;
+  flex-direction: row;
+  gap: 1rem;
   min-height: 100vh;
   line-height: 1.1;
   text-align: center;
-  flex-direction: column;
   justify-content: center;
 }
 

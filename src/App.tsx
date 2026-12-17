@@ -1,11 +1,17 @@
-import './App.css';
-import List from './components/List';
+import "./App.css";
+import Addgastos from "./components/Addgastos";
+import Resume from "./components/Resume";
+import Ventas from "./components/Ventas";
 
 const App = () => {
   return (
-    <div className="content">
-      <List />
-    </div>
+    <main className="flex min-h-screen flex-col items-center justify-center gap-8">
+      <div className="flex gap-4">
+        <Resume />
+        <Ventas />
+      </div>
+      <Addgastos />
+    </main>
   );
 };
 

@@ -12,9 +12,9 @@ export default function Ventas() {
   }, []);
 
   return (
-    <div className="w-80 rounded-xl border py-4">
-      <h2 className="mb-2.5 font-bold">Total gastado del mes</h2>
-      <h1 className="font-bold">
+    <div className="w-fit rounded-xl border py-4">
+      <h2 className="mb-2.5 font-bold px-15 text-2xl">Total gastado del mes</h2>
+      <h1 className="font-bold px-14 text-xl">
         {total.toLocaleString('es-AR', {
           style: 'currency',
           currency: 'ARS',

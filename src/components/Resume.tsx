@@ -9,9 +9,9 @@ export default function Resume() {
   }, []);
 
   return (
-    <div className="w-80 rounded-xl border py-4">
-      <h2 className="mb-2.5 font-bold">Total vendido del mes</h2>
-      <h1 className="font-bold">
+    <div className="rounded-xl border py-4 w-fit">
+      <h2 className="mb-2.5 font-bold px-15 text-2xl">Total vendido del mes</h2>
+      <h1 className="font-bold px-14 text-xl">
         {total.toLocaleString('es-AR', {
           style: 'currency',
           currency: 'ARS',

@@ -1,5 +1,6 @@
 import "./App.css";
 import Addgastos from "./components/Addgastos";
+import Addventas from "./components/Addventas";
 import Resume from "./components/Resume";
 import Ventas from "./components/Ventas";
 
@@ -11,6 +12,7 @@ const App = () => {
         <Ventas />
       </div>
       <Addgastos />
+      <Addventas />
     </main>
   );
 };

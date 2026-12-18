@@ -1,27 +1,112 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useTransactions } from '../hooks/useTransactions';
 
 const opciones = [
   { value: 'Tarjeta', label: 'Tarjeta' },
   { value: 'Casa', label: 'Casa' },
+  { value: 'Bps', label: 'Bps' },
+  { value: 'Monopatin', label: 'Monopatin' },
+  { value: 'Celular', label: 'Celular' },
+  { value: 'Peluches', label: 'Peluches' },
+  { value: 'Electrificacion', label: 'Electrificacion' },
+  { value: 'Baral', label: 'Baral' },
+  { value: 'Otros', label: 'Otros' },
+];
+
+const pago = [
+  { value: 'Pagado', label: 'Pagado' },
+  { value: 'Pendiente', label: 'Pendiente' },
 ];
 
 export default function Addgastos() {
+  const { categories, createTransactionAsync, isCreating } = useTransactions();
   const [opcion, setOpciones] = useState('Tarjeta');
+  const [description, setDescription] = useState('');
+  const [amount, setAmount] = useState('');
+  const [date, setDate] = useState(() => new Date().toISOString().slice(0, 10));
+  const [pay, setPay] = useState('Pendiente');
+  const [error, setError] = useState('');
+  const [success, setSuccess] = useState(false);
+
+  const expenseCategories = categories.filter(
+    (category) => category.type === 'expense',
+  );
+  const categoryOptions =
+    expenseCategories.length > 0
+      ? expenseCategories.map((category) => ({
+          value: category.name,
+          label: category.name,
+        }))
+      : opciones;
+
+  useEffect(() => {
+    if (
+      expenseCategories.length > 0 &&
+      !expenseCategories.some((category) => category.name === opcion)
+    ) {
+      setOpciones(expenseCategories[0].name);
+    }
+  }, [expenseCategories, opcion]);
+
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setError('');
+    setSuccess(false);
+
+    const category = expenseCategories.find((item) => item.name === opcion);
+    const numericAmount = Number(amount);
+
+    if (!description.trim() || !numericAmount || numericAmount < 0 || !date) {
+      setError('Completá la descripción, el monto y la fecha.');
+      return;
+    }
+
+    if (!category) {
+      setError('No se encontró la categoría seleccionada.');
+      return;
+    }
+
+    try {
+      await createTransactionAsync({
+        category_id: category.id,
+        amount: numericAmount,
+        type: 'expense',
+        description: description.trim(),
+        transaction_date: date,
+      });
+      setDescription('');
+      setAmount('');
+      setSuccess(true);
+    } catch (submitError) {
+      setError(
+        submitError instanceof Error
+          ? submitError.message
+          : 'No se pudo guardar el gasto.',
+      );
+    }
+  }
+
   return (
-    <div className="w-fit rounded-xl border p-4 flex gap-4 ">
+    <form
+      onSubmit={handleSubmit}
+      className="w-fit rounded-xl border p-4 flex gap-4 "
+    >
       <input
         className="input w-48"
         id="description"
         name="description"
         placeholder="Descripción"
         type="text"
+        value={description}
+        onChange={(event) => setDescription(event.target.value)}
       />
-
       <input
-        type="text"
-        value="0"
+        type="number"
+        min="0"
+        step="0.01"
+        value={amount}
+        onChange={(event) => setAmount(event.target.value)}
         aria-label="Monto"
-        data-input-numbre-input
         className="pl-5 border rounded-lg w-40"
         placeholder="Monto"
       />
@@ -32,13 +117,38 @@ export default function Addgastos() {
           onChange={(e) => setOpciones(e.target.value)}
           className="rounded-lg border p-2"
         >
-          {opciones.map((op) => (
+          {categoryOptions.map((op) => (
             <option key={op.value} value={op.value}>
               {op.label}
             </option>
           ))}
         </select>
       </label>
-    </div>
+      <input
+        className="input max-w-sm"
+        type="date"
+        value={date}
+        onChange={(e) => setDate(e.target.value)}
+      />
+      <select
+        value={pay}
+        onChange={(e) => setPay(e.target.value)}
+        className="rounded-lg border p-2"
+      >
+        {pago.map((op) => (
+          <option key={op.value} value={op.value}>
+            {op.label}
+          </option>
+        ))}
+      </select>
+      <button className="btn btn-primary" type="submit" disabled={isCreating}>
+        {isCreating ? 'Guardando...' : 'Agregar gastos'}
+      </button>
+      {(error || success) && (
+        <p className={error ? 'text-error' : 'text-success'}>
+          {error || 'Gasto agregado correctamente.'}
+        </p>
+      )}
+    </form>
   );
 }

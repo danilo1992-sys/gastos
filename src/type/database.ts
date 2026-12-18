@@ -25,5 +25,5 @@ export interface NewTransactionInput {
   amount: number;
   type: TransactionType;
   description: string;
-  transactions_date: string;
+  transaction_date: string;
 }

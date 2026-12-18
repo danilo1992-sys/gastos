@@ -5,8 +5,40 @@ import type {
   Transaction,
 } from '../type/database';
 
+let authenticationPromise: ReturnType<
+  typeof supabase.auth.signInAnonymously
+> | null = null;
+
+async function ensureAuthenticated() {
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (user) return user;
+
+  authenticationPromise ??= supabase.auth
+    .signInAnonymously()
+    .then(({ data, error }) => {
+      if (error || !data.user) {
+        throw new Error(
+          'No se pudo iniciar la sesión. Habilitá Anonymous Sign-Ins en Supabase.',
+        );
+      }
+
+      return data.user;
+    });
+
+  try {
+    return await authenticationPromise;
+  } finally {
+    authenticationPromise = null;
+  }
+}
+
 export const transactionsService = {
   async getAll(): Promise<Transaction[]> {
+    await ensureAuthenticated();
+
     const { data, error } = await supabase
       .from('transactions')
       .select('*, categories(name, color, icon)')
@@ -19,6 +51,8 @@ export const transactionsService = {
   },
 
   async getMonthlyExpenses(): Promise<number> {
+    await ensureAuthenticated();
+
     const now = new Date();
     const start = new Date(now.getFullYear(), now.getMonth(), 1);
     const nextMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1);
@@ -39,6 +73,8 @@ export const transactionsService = {
   },
 
   async getMonthlyIncome(): Promise<number> {
+    await ensureAuthenticated();
+
     const now = new Date();
     const start = new Date(now.getFullYear(), now.getMonth(), 1);
     const nextMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1);
@@ -59,6 +95,8 @@ export const transactionsService = {
   },
 
   async getCategories(): Promise<Category[]> {
+    await ensureAuthenticated();
+
     const { data, error } = await supabase
       .from('categories')
       .select('*')
@@ -68,10 +106,7 @@ export const transactionsService = {
     return data as Category[];
   },
   async create(payload: NewTransactionInput): Promise<Transaction> {
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-    if (!user) throw new Error('Usuario no autenticado');
+    const user = await ensureAuthenticated();
 
     const { data, error } = await supabase
       .from('transactions')

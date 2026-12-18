@@ -21,7 +21,7 @@ export interface Transaction {
 }
 
 export interface NewTransactionInput {
-  category_id: string;
+  category_id: string | null;
   amount: number;
   type: TransactionType;
   description: string;

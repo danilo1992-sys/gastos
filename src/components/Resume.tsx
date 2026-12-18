@@ -1,20 +1,26 @@
-import { useEffect, useState } from 'react';
-import { transactionsService } from '../services/transactionsService';
+import { useTransactions } from "../hooks/useTransactions";
+import { Data } from "../lib/data";
 
 export default function Resume() {
-  const [total, setTotal] = useState(0);
-
-  useEffect(() => {
-    transactionsService.getMonthlyIncome().then(setTotal).catch(console.error);
-  }, []);
+  const { transactions } = useTransactions();
+  const currentMonth = Data();
+  const total = transactions
+    .filter(
+      (transaction) =>
+        transaction.type === "income" &&
+        transaction.transaction_date.startsWith(currentMonth),
+    )
+    .reduce((sum, transaction) => sum + Number(transaction.amount), 0);
 
   return (
-    <div className="rounded-xl border py-4 w-fit">
-      <h2 className="mb-2.5 font-bold px-15 text-2xl">Total vendido del mes</h2>
-      <h1 className="font-bold px-14 text-xl">
-        {total.toLocaleString('es-AR', {
-          style: 'currency',
-          currency: 'ARS',
+    <div className="w-full rounded-xl border p-4 text-center">
+      <h2 className="mb-2.5 text-xl font-bold sm:text-2xl">
+        Total vendido del año
+      </h2>
+      <h1 className="text-xl font-bold">
+        {total.toLocaleString("es-AR", {
+          style: "currency",
+          currency: "ARS",
         })}
       </h1>
     </div>

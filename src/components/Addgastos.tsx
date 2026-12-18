@@ -89,10 +89,10 @@ export default function Addgastos() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="w-fit rounded-xl border p-4 flex gap-4 "
+      className="grid w-full grid-cols-1 gap-4 rounded-xl border p-4 sm:grid-cols-2 lg:grid-cols-6"
     >
       <input
-        className="input w-48"
+        className="input w-full lg:col-span-2"
         id="description"
         name="description"
         placeholder="Descripción"
@@ -107,15 +107,15 @@ export default function Addgastos() {
         value={amount}
         onChange={(event) => setAmount(event.target.value)}
         aria-label="Monto"
-        className="pl-5 border rounded-lg w-40"
+        className="w-full rounded-lg border pl-5"
         placeholder="Monto"
       />
-      <label className="flex items-center gap-2">
-        Tipo:
+      <label className="flex w-full flex-col gap-1">
+        <span>Tipo</span>
         <select
           value={opcion}
           onChange={(e) => setOpciones(e.target.value)}
-          className="rounded-lg border p-2"
+          className="w-full rounded-lg border p-2"
         >
           {categoryOptions.map((op) => (
             <option key={op.value} value={op.value}>
@@ -125,7 +125,7 @@ export default function Addgastos() {
         </select>
       </label>
       <input
-        className="input max-w-sm"
+        className="input w-full"
         type="date"
         value={date}
         onChange={(e) => setDate(e.target.value)}
@@ -133,7 +133,7 @@ export default function Addgastos() {
       <select
         value={pay}
         onChange={(e) => setPay(e.target.value)}
-        className="rounded-lg border p-2"
+        className="w-full rounded-lg border p-2"
       >
         {pago.map((op) => (
           <option key={op.value} value={op.value}>
@@ -141,11 +141,17 @@ export default function Addgastos() {
           </option>
         ))}
       </select>
-      <button className="btn btn-primary" type="submit" disabled={isCreating}>
+      <button
+        className="btn btn-primary w-full lg:col-span-2"
+        type="submit"
+        disabled={isCreating}
+      >
         {isCreating ? 'Guardando...' : 'Agregar gastos'}
       </button>
       {(error || success) && (
-        <p className={error ? 'text-error' : 'text-success'}>
+        <p
+          className={`sm:col-span-2 lg:col-span-6 ${error ? 'text-error' : 'text-success'}`}
+        >
           {error || 'Gasto agregado correctamente.'}
         </p>
       )}

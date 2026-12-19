@@ -30,7 +30,7 @@ export default function VentasList() {
   }
 
   return (
-    <section className="mt-6 border-t pt-4">
+    <section className="mt-6 border-t pt-4 py-2">
       <h2 className="text-lg font-bold">Vendido en el mes</h2>
 
       {isLoading && <p className="mt-3 opacity-70">Cargando ventas...</p>}

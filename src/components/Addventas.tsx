@@ -1,23 +1,23 @@
-import { type FormEvent, useState } from "react";
-import { useTransactions } from "../hooks/useTransactions";
-import { Data } from "../lib/data";
-import VentasList from "./VentasList";
-import VentasMes from "./VentasMes";
-import Notification from "./Notification";
+import { type FormEvent, useState } from 'react';
+import { useTransactions } from '../hooks/useTransactions';
+import { Data } from '../lib/data';
+import Notification from './Notification';
+import VentasMes from './ResumenMes';
+import VentasList from './VentasList';
 
 export default function Addventas() {
   const { createTransactionAsync, isCreating } = useTransactions();
-  const [producto, setProducto] = useState("");
-  const [precioUnitario, setPrecioUnitario] = useState("");
-  const [cantidad, setCantidad] = useState("1");
+  const [producto, setProducto] = useState('');
+  const [precioUnitario, setPrecioUnitario] = useState('');
+  const [cantidad, setCantidad] = useState('1');
   const [date, setDate] = useState(() => new Date().toISOString().slice(0, 10));
-  const [error, setError] = useState("");
+  const [error, setError] = useState('');
   const [success, setSuccess] = useState(false);
   const monthLabel = Data();
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setError("");
+    setError('');
     setSuccess(false);
 
     const unitPrice = Number(precioUnitario);
@@ -25,7 +25,7 @@ export default function Addventas() {
     const amount = unitPrice * quantity;
 
     if (!producto.trim() || unitPrice <= 0 || quantity <= 0 || !date) {
-      setError("Completá el producto, el precio, la cantidad y la fecha.");
+      setError('Completá el producto, el precio, la cantidad y la fecha.');
       return;
     }
 
@@ -33,19 +33,19 @@ export default function Addventas() {
       await createTransactionAsync({
         category_id: null,
         amount,
-        type: "income",
+        type: 'income',
         description: `${producto.trim()} (${quantity} x ${unitPrice})`,
         transaction_date: date,
       });
-      setProducto("");
-      setPrecioUnitario("");
-      setCantidad("1");
+      setProducto('');
+      setPrecioUnitario('');
+      setCantidad('1');
       setSuccess(true);
     } catch (submitError) {
       setError(
         submitError instanceof Error
           ? submitError.message
-          : "No se pudo guardar la venta.",
+          : 'No se pudo guardar la venta.',
       );
     }
   }
@@ -102,13 +102,13 @@ export default function Addventas() {
           type="submit"
           disabled={isCreating}
         >
-          {isCreating ? "Guardando..." : "Agregar venta"}
+          {isCreating ? 'Guardando...' : 'Agregar venta'}
         </button>
       </form>
       {(error || success) && (
         <Notification
-          text={error || "Venta agregada correctamente."}
-          type={error ? "error" : "success"}
+          text={error || 'Venta agregada correctamente.'}
+          type={error ? 'error' : 'success'}
         />
       )}
       <VentasList />

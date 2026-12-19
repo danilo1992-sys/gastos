@@ -1,4 +1,4 @@
-import { useTransactions } from "../hooks/useTransactions";
+import { useTransactions } from '../hooks/useTransactions';
 
 export default function Resume() {
   const { transactions } = useTransactions();
@@ -6,7 +6,7 @@ export default function Resume() {
   const total = transactions
     .filter(
       (transaction) =>
-        transaction.type === "income" &&
+        transaction.type === 'income' &&
         transaction.transaction_date.startsWith(currentYear),
     )
     .reduce((sum, transaction) => sum + Number(transaction.amount), 0);
@@ -17,9 +17,9 @@ export default function Resume() {
         Total obtenido en lo que va del año
       </h2>
       <h1 className="text-xl font-bold">
-        {total.toLocaleString("es-AR", {
-          style: "currency",
-          currency: "ARS",
+        {total.toLocaleString('es-AR', {
+          style: 'currency',
+          currency: 'ARS',
         })}
       </h1>
     </div>

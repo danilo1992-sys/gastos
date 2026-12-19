@@ -3,7 +3,7 @@ import { useTransactions } from "../hooks/useTransactions";
 import type { PaymentStatus } from "../type/database";
 import GastosList from "./GastosList";
 import Notification from "./Notification";
-
+import { ResumenMes } from "./ResumenMes";
 const opciones = [
   { value: "Tarjeta", label: "Tarjeta" },
   { value: "Casa", label: "Casa" },
@@ -158,6 +158,7 @@ export default function Addgastos() {
         )}
       </form>
       <GastosList />
+      <ResumenMes />
     </div>
   );
 }

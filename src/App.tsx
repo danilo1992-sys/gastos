@@ -1,8 +1,9 @@
-import './App.css';
-import Addgastos from './components/Addgastos';
-import Addventas from './components/Addventas';
-import Resume from './components/Resume';
-import Ventas from './components/Ventas';
+import "./App.css";
+import Addgastos from "./components/Addgastos";
+import Addventas from "./components/Addventas";
+import Balance from "./components/Balance";
+import Resume from "./components/Resume";
+import Ventas from "./components/Ventas";
 
 const App = () => {
   return (
@@ -15,6 +16,7 @@ const App = () => {
         <Addgastos />
       </div>
       <Addventas />
+      <Balance />
     </main>
   );
 };

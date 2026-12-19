@@ -1,8 +1,8 @@
-import { useTransactions } from "../hooks/useTransactions";
+import { useTransactions } from '../hooks/useTransactions';
 
-const currency = new Intl.NumberFormat("es-AR", {
-  style: "currency",
-  currency: "ARS",
+const currency = new Intl.NumberFormat('es-AR', {
+  style: 'currency',
+  currency: 'ARS',
 });
 
 export default function GastosList() {
@@ -11,12 +11,12 @@ export default function GastosList() {
   const currentMonth = new Date().toISOString().slice(0, 7);
   const expenses = transactions.filter(
     (transaction) =>
-      transaction.type === "expense" &&
+      transaction.type === 'expense' &&
       transaction.transaction_date.startsWith(currentMonth),
   );
 
   async function handleDelete(id: string) {
-    if (!window.confirm("¿Querés eliminar este gasto?")) return;
+    if (!window.confirm('¿Querés eliminar este gasto?')) return;
 
     try {
       await deleteTransactionAsync(id);
@@ -24,7 +24,7 @@ export default function GastosList() {
       window.alert(
         deleteError instanceof Error
           ? deleteError.message
-          : "No se pudo eliminar el gasto.",
+          : 'No se pudo eliminar el gasto.',
       );
     }
   }
@@ -42,7 +42,7 @@ export default function GastosList() {
       {expenses.length > 0 && (
         <ul className="mt-3 space-y-2">
           {expenses.map((expense) => {
-            const isPaid = expense.payment_status === "paid";
+            const isPaid = expense.payment_status === 'paid';
 
             return (
               <li
@@ -51,19 +51,19 @@ export default function GastosList() {
               >
                 <div className="min-w-0">
                   <p className="break-words font-medium">
-                    {expense.description ?? "Gasto sin descripción"}
+                    {expense.description ?? 'Gasto sin descripción'}
                   </p>
                   <p className="text-sm opacity-70">
                     {new Date(expense.transaction_date).toLocaleDateString(
-                      "es-AR",
+                      'es-AR',
                     )}
                   </p>
                 </div>
                 <div className="flex items-center justify-between gap-3 sm:justify-end">
                   <span
-                    className={`badge ${isPaid ? "badge-success" : "badge-warning"}`}
+                    className={`badge ${isPaid ? 'badge-success' : 'badge-warning'}`}
                   >
-                    {isPaid ? "Pagado" : "Pendiente"}
+                    {isPaid ? 'Pagado' : 'Pendiente'}
                   </span>
                   <strong className="text-left sm:text-right">
                     {currency.format(Number(expense.amount))}

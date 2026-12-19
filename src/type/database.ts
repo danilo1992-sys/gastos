@@ -1,4 +1,5 @@
 export type TransactionType = 'income' | 'expense';
+export type PaymentStatus = 'paid' | 'pending';
 
 export interface Category {
   id: string;
@@ -17,6 +18,7 @@ export interface Transaction {
   type: TransactionType;
   description: string | null;
   transaction_date: string;
+  payment_status?: PaymentStatus | null;
   categories?: Pick<Category, 'name' | 'color' | 'icon'> | null;
 }
 
@@ -26,4 +28,5 @@ export interface NewTransactionInput {
   type: TransactionType;
   description: string;
   transaction_date: string;
+  payment_status?: PaymentStatus;
 }

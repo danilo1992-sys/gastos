@@ -87,7 +87,7 @@ export default function Addgastos() {
   }
 
   return (
-    <div className="w-full max-w-5xl rounded-xl border p-4">
+    <div className="w-full max-w-5xl overflow-x-auto rounded-xl border p-4">
       <form
         onSubmit={handleSubmit}
         className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5"

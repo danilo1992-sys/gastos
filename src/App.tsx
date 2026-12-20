@@ -2,6 +2,7 @@ import "./App.css";
 import Addgastos from "./components/Addgastos";
 import Addventas from "./components/Addventas";
 import Balance from "./components/Balance";
+import Grafica from "./components/Grafica";
 import Resume from "./components/Resume";
 import Ventas from "./components/Ventas";
 
@@ -16,6 +17,7 @@ const App = () => {
         <Addgastos />
       </div>
       <Addventas />
+      <Grafica />
       <Balance />
     </main>
   );

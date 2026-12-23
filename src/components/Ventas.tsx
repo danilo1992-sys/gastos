@@ -1,4 +1,4 @@
-import { useTransactions } from "../hooks/useTransactions";
+import { useTransactions } from '../hooks/useTransactions';
 
 export default function Ventas() {
   const { transactions } = useTransactions();
@@ -6,7 +6,7 @@ export default function Ventas() {
   const total = transactions
     .filter(
       (transaction) =>
-        transaction.type === "expense" &&
+        transaction.type === 'expense' &&
         transaction.transaction_date.startsWith(currentMonth),
     )
     .reduce((sum, transaction) => sum + Number(transaction.amount), 0);
@@ -17,9 +17,9 @@ export default function Ventas() {
         Total gastado del mes
       </h2>
       <h1 className="text-xl font-bold">
-        {total.toLocaleString("es-AR", {
-          style: "currency",
-          currency: "ARS",
+        {total.toLocaleString('es-AR', {
+          style: 'currency',
+          currency: 'ARS',
         })}
       </h1>
     </div>

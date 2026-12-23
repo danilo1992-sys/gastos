@@ -1,38 +1,39 @@
-import { useEffect, useState } from "react";
-import { useTransactions } from "../hooks/useTransactions";
-import type { PaymentStatus } from "../type/database";
-import GastosList from "./GastosList";
-import Notification from "./Notification";
-import { ResumenMes } from "./ResumenMes";
+import { useEffect, useState } from 'react';
+import { useTransactions } from '../hooks/useTransactions';
+import type { PaymentStatus } from '../type/database';
+import GastosList from './GastosList';
+import Notification from './Notification';
+import { ResumenMes } from './ResumenMes';
+
 const opciones = [
-  { value: "Tarjeta", label: "Tarjeta" },
-  { value: "Casa", label: "Casa" },
-  { value: "Bps", label: "Bps" },
-  { value: "Monopatin", label: "Monopatin" },
-  { value: "Celular", label: "Celular" },
-  { value: "Peluches", label: "Peluches" },
-  { value: "Electrificacion", label: "Electrificacion" },
-  { value: "Baral", label: "Baral" },
-  { value: "Otros", label: "Otros" },
+  { value: 'Tarjeta', label: 'Tarjeta' },
+  { value: 'Casa', label: 'Casa' },
+  { value: 'Bps', label: 'Bps' },
+  { value: 'Monopatin', label: 'Monopatin' },
+  { value: 'Celular', label: 'Celular' },
+  { value: 'Peluches', label: 'Peluches' },
+  { value: 'Electrificacion', label: 'Electrificacion' },
+  { value: 'Baral', label: 'Baral' },
+  { value: 'Otros', label: 'Otros' },
 ];
 
 const pago = [
-  { value: "Pagado", label: "Pagado" },
-  { value: "Pendiente", label: "Pendiente" },
+  { value: 'Pagado', label: 'Pagado' },
+  { value: 'Pendiente', label: 'Pendiente' },
 ];
 
 export default function Addgastos() {
   const { categories, createTransactionAsync, isCreating } = useTransactions();
-  const [opcion, setOpciones] = useState("Tarjeta");
-  const [description, setDescription] = useState("");
-  const [amount, setAmount] = useState("");
+  const [opcion, setOpciones] = useState('Tarjeta');
+  const [description, setDescription] = useState('');
+  const [amount, setAmount] = useState('');
   const [date, setDate] = useState(() => new Date().toISOString().slice(0, 10));
-  const [pay, setPay] = useState("Pendiente");
-  const [error, setError] = useState("");
+  const [pay, setPay] = useState('Pendiente');
+  const [error, setError] = useState('');
   const [success, setSuccess] = useState(false);
 
   const expenseCategories = categories.filter(
-    (category) => category.type === "expense",
+    (category) => category.type === 'expense',
   );
   const categoryOptions =
     expenseCategories.length > 0
@@ -53,14 +54,14 @@ export default function Addgastos() {
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setError("");
+    setError('');
     setSuccess(false);
 
     const category = expenseCategories.find((item) => item.name === opcion);
     const numericAmount = Number(amount);
 
     if (!description.trim() || !numericAmount || numericAmount < 0 || !date) {
-      setError("Completá la descripción, el monto y la fecha.");
+      setError('Completá la descripción, el monto y la fecha.');
       return;
     }
 
@@ -68,20 +69,20 @@ export default function Addgastos() {
       await createTransactionAsync({
         category_id: category?.id ?? null,
         amount: numericAmount,
-        type: "expense",
+        type: 'expense',
         description: description.trim(),
         transaction_date: date,
         payment_status:
-          pay === "Pagado" ? ("paid" as PaymentStatus) : "pending",
+          pay === 'Pagado' ? ('paid' as PaymentStatus) : 'pending',
       });
-      setDescription("");
-      setAmount("");
+      setDescription('');
+      setAmount('');
       setSuccess(true);
     } catch (submitError) {
       setError(
         submitError instanceof Error
           ? submitError.message
-          : "No se pudo guardar el gasto.",
+          : 'No se pudo guardar el gasto.',
       );
     }
   }
@@ -146,13 +147,13 @@ export default function Addgastos() {
           type="submit"
           disabled={isCreating}
         >
-          {isCreating ? "Guardando..." : "Agregar gastos"}
+          {isCreating ? 'Guardando...' : 'Agregar gastos'}
         </button>
         {(error || success) && (
           <div className="sm:col-span-2 lg:col-span-6">
             <Notification
-              text={error || "Gasto agregado correctamente."}
-              type={error ? "error" : "success"}
+              text={error || 'Gasto agregado correctamente.'}
+              type={error ? 'error' : 'success'}
             />
           </div>
         )}
